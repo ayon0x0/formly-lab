@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  formly:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - PORT=3000
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-http://localhost:3000}
+    restart: unless-stopped

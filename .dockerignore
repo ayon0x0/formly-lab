@@ -1,0 +1,4 @@
+node_modules
+SECURITY_ANSWER_KEY.md
+.git
+.env

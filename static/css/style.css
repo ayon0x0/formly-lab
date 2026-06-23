@@ -1,0 +1,284 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f7fa;
+  color: #1a1a2e;
+  line-height: 1.6;
+}
+
+.banner {
+  background: #e74c3c;
+  color: white;
+  text-align: center;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.nav-brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4a90d9;
+}
+
+.nav-links a {
+  margin-left: 24px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #4a90d9;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.hero {
+  text-align: center;
+  padding: 64px 16px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 16px;
+  color: #1a1a2e;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.plan-cards {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.plan-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 32px;
+  width: 260px;
+  text-align: left;
+}
+
+.plan-card.pro {
+  border-color: #4a90d9;
+  box-shadow: 0 4px 16px rgba(74, 144, 217, 0.15);
+}
+
+.plan-card h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.plan-card.pro h2 {
+  color: #4a90d9;
+}
+
+.plan-card ul {
+  list-style: none;
+}
+
+.plan-card li {
+  padding: 6px 0;
+  color: #555;
+}
+
+.plan-card li::before {
+  content: "✓ ";
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  background: #e0e0e0;
+  color: #333;
+}
+
+.btn:hover {
+  background: #d0d0d0;
+}
+
+.btn-primary {
+  background: #4a90d9;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #357abd;
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #888;
+}
+
+.dashboard {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  margin-top: 20px;
+}
+
+.dashboard h2 {
+  margin-bottom: 20px;
+}
+
+#user-info {
+  background: #f0f4f8;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.form-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.form-item a {
+  color: #4a90d9;
+  text-decoration: none;
+}
+
+.settings-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #eee;
+}
+
+.settings-section h3 {
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-page {
+  max-width: 640px;
+}
+
+.form-page h1 {
+  margin-bottom: 24px;
+}
+
+.search-input {
+  width: 70%;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+  margin-right: 8px;
+}
+
+.results {
+  margin-top: 20px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-free {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.badge-pro {
+  background: #e3f2fd;
+  color: #1565c0;
+}

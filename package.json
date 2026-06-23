@@ -1,0 +1,15 @@
+{
+  "name": "formly-vulnerable-lab",
+  "version": "1.0.0",
+  "description": "Deliberately vulnerable SaaS demo for security conference talk",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cookie-parser": "^1.4.6",
+    "uuid": "^9.0.0"
+  }
+}
