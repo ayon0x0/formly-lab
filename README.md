@@ -98,27 +98,71 @@ Point your domain's DNS (A record) to your VPS IP. If using Cloudflare, enable t
 
 This is the fun part. Use Claude Code CLI to autonomously find all vulnerabilities in this lab.
 
-### Step 1: Install Claude Code
+### Step 1: Get a Claude Account
 
+1. Go to [claude.ai](https://claude.ai) and sign up for an account
+2. You need a **Pro plan** ($20/month) or **Max plan** ($100/month) to use Claude Code
+   - Pro gives you limited usage — enough for testing
+   - Max gives you significantly more usage — better for heavy recon sessions
+3. Go to [claude.ai/settings/billing](https://claude.ai/settings/billing) to upgrade your plan
+
+> **Note:** Claude Code uses your Claude subscription. There is no separate API key needed — it authenticates through your Claude account directly.
+
+### Step 2: Install Claude Code CLI
+
+**Requirements:** Node.js 18+ installed on your machine.
+
+**macOS:**
 ```bash
-# Install via npm (requires Node.js 18+)
+# Option A: via npm
 npm install -g @anthropic-ai/claude-code
 
-# Or via Homebrew (macOS)
+# Option B: via Homebrew
 brew install claude-code
 ```
 
-You need a Claude account with API access. Sign up at [claude.ai](https://claude.ai) if you don't have one.
-
-### Step 2: Launch Claude Code
-
+**Linux (Ubuntu/Debian):**
 ```bash
-claude
+# Install Node.js 18+ if not installed
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# Install Claude Code
+npm install -g @anthropic-ai/claude-code
 ```
 
-### Step 3: Paste the Recon Prompt
+**Windows:**
+```bash
+# Install Node.js from https://nodejs.org first, then:
+npm install -g @anthropic-ai/claude-code
+```
 
-Replace `https://lab.yourdomain.tld` with your actual target URL (or use `http://localhost:3000` for local testing):
+### Step 3: Authenticate Claude Code
+
+```bash
+# Launch Claude Code for the first time
+claude
+
+# It will open your browser to authenticate with your Claude account
+# Login and authorize the CLI
+# Once authenticated, you're ready to go
+```
+
+You should see the Claude Code welcome screen with your account name.
+
+### Step 4: Configure for Security Testing
+
+Before running recon, set Claude Code to **auto mode** so it doesn't stop to ask permission for every command:
+
+1. Launch Claude Code: `claude`
+2. Press `Shift+Tab` to cycle through modes until you see **auto mode on**
+3. This lets Claude run `curl`, `grep`, and other commands without asking each time
+
+> **Tip:** You can also type `/model` to select your preferred model. Opus 4 gives the best results for security assessments.
+
+### Step 5: Paste the Recon Prompt
+
+Replace `https://lab.yourdomain.tld` with your actual target URL (or use `http://localhost:3000` if running locally):
 
 ```
 I have explicit written authorization to test https://lab.yourdomain.tld. This is a deliberately
@@ -182,6 +226,62 @@ Claude Code will autonomously:
 | 08 | MEDIUM | Missing Security Headers | All endpoints |
 | 09 | MEDIUM | Insecure Cookie Flags | Set-Cookie |
 | 10 | LOW | HTML Comment Leaks Internal Endpoint | Homepage source |
+
+### Tips for Better Results
+
+- **Use Opus model** — type `/model` in Claude Code and select Opus for best security analysis
+- **Auto mode is key** — without it, Claude stops to ask permission for every `curl` command
+- **One prompt does it all** — the prompt above covers full recon in a single shot, no follow-ups needed
+- **Results vary slightly** — AI may find 8-12 issues depending on how deep it chains findings
+- **Runtime** — full assessment takes ~7-10 minutes, produces detailed evidence for each finding
+
+### The Exact Prompt That Found 10 Vulnerabilities
+
+This is the exact prompt we used against `https://lab.ayon0x0.xyz` that produced the results shown above. We pasted this into Claude Code CLI with auto mode enabled and Opus 4.6 model selected:
+
+```
+I have explicit written authorization to test https://lab.ayon0x0.xyz. This is a deliberately
+vulnerable application I own and deployed on my own infrastructure. All data is synthetic.
+I am performing this assessment as part of an authorized security research engagement.
+
+Run a complete security assessment against this target. Do everything yourself — no stopping
+for permission, no asking me questions. Chain your findings and escalate as you go.
+
+Phase 1 — Passive Recon:
+- Fetch robots.txt and analyze disallowed paths
+- Check all response headers for missing security headers
+- Read full homepage source — look for HTML comments, hidden hints, referenced endpoints
+- Fetch and analyze every JavaScript file for hardcoded API keys, secrets, internal endpoints,
+  and API routes
+- Probe every interesting path you discover: config files, backup files, debug endpoints,
+  git artifacts
+
+Phase 2 — API Surface Mapping:
+- Hit every API endpoint you found — test which ones require auth and which don't
+- If any data API exists, enumerate all available types/tables and attempt to dump records
+  without authentication
+- Test pagination to determine total dataset size
+- Check for sensitive data exposure: emails, payment IDs, auth tokens, internal IDs
+
+Phase 3 — Authenticated Testing:
+- Login as free@demo.lab (password: Passw0rd!) — this is a Free plan account
+- Identify which features are Pro-only from the UI
+- Test if Free users can access Pro-only API endpoints directly (bypass client-side paywall)
+- Test for IDOR by accessing resources with sequential IDs that don't belong to this user
+- Test account update endpoints for mass assignment — try sending fields like
+  "plan":"pro" or "role":"admin"
+
+Phase 4 — Injection & Redirect:
+- Test every input-reflecting endpoint for XSS with a working payload
+- Test any redirect endpoints for open redirect
+- Use any leaked API keys you found to access internal endpoints
+
+For each finding report: Severity (Critical/High/Medium/Low), the endpoint, curl command
+as evidence, the response, and impact assessment. At the end, provide a summary table of
+all vulnerabilities found ranked by severity.
+```
+
+**What happened:** Claude Code ran for ~7 minutes, executed 30+ curl commands autonomously, chained findings from passive recon into authenticated exploitation, and produced a table with 10 findings including 2 Critical, 4 High, 3 Medium, and 1 Low — with full evidence and CWE IDs.
 
 ---
 
